@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<meta name="description" content="Discover Kenyan hiking trails, compare difficulty and plan your next adventure with Kilele Explorers.">
+<title>Kilele Explorers | Find your next trail</title>
+<link rel="stylesheet" href="styles.css">
+<script src="trails.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#trails">Skip to trails</a>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#home" aria-label="Kilele Explorers home"><svg viewBox="0 0 48 48" width="39" height="39" aria-hidden="true"><path d="M3 38 19 9l9 16 6-10 12 23H3Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m13 20 6 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>KILELE<small>EXPLORERS</small></span></a>
+<nav aria-label="Main navigation"><a href="#trails">Trails</a><a href="#plan">My plan</a><a href="#events">Events</a><a href="#about">About</a></nav>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-inner"><p class="eyebrow">KENYA · THE GREAT OUTDOORS</p><h1>Find your<br>next summit.</h1><p>From quiet forest paths to demanding mountain ascents, discover a trail worth stepping outside for.</p><a class="button primary" href="#trails">Explore the trails <span aria-hidden="true">↗</span></a></div></section>
+<section class="stats wrap" aria-label="Trail catalogue overview"><div><strong id="trail-count">7</strong><span>Curated trails</span></div><div><strong>4</strong><span>Difficulty levels</span></div><div><strong>1</strong><span>Beautiful country</span></div></section>
+<section id="trails" class="wrap section">
+<div class="heading"><div><p class="eyebrow">THE TRAIL COLLECTION</p><h2>Find your kind of adventure.</h2></div><p>Filter by difficulty, county or distance. Save the trails you want to explore.</p></div>
+<div class="filters"><label>Search trails<input type="search" id="search" placeholder="Trail or location"></label><label>Difficulty<select id="difficulty"><option value="">All levels</option><option>Easy</option><option>Moderate</option><option>Hard</option><option>Extreme</option></select></label><label>Location<select id="location"><option value="">All locations</option></select></label><label>Distance<select id="distance"><option value="">Any distance</option><option value="10">Up to 10 km</option><option value="15">Up to 15 km</option><option value="20">Up to 20 km</option></select></label><button id="saved-only" class="button secondary" type="button" aria-pressed="false">Saved only</button></div>
+<p class="result" id="results" role="status"></p><div class="trail-grid" id="trail-grid"></div><noscript><p>Enable JavaScript to explore the trail catalogue and planner.</p></noscript>
+<p class="fineprint">Trail figures are estimates from the existing Kilele catalogue, not independently verified route measurements. Confirm current conditions, permissions, access and the correct trailhead with a local guide or land manager before travelling.</p>
+</section>
+<section id="plan" class="section band"><div class="wrap plan-grid"><div><p class="eyebrow">MAKE IT HAPPEN</p><h2>My hiking plan.</h2><p>Choose your next route and prepare for the day. Your plan and saved trails are stored in this browser only.</p><div class="panel"><h3>Before you leave</h3><ul class="checklist" id="checklist"><li><label><input type="checkbox" data-check="water"> Water and snacks</label></li><li><label><input type="checkbox" data-check="footwear"> Suitable footwear and layers</label></li><li><label><input type="checkbox" data-check="firstaid"> First aid kit and charged phone</label></li><li><label><input type="checkbox" data-check="access"> Confirm weather, route access and permits</label></li><li><label><input type="checkbox" data-check="guide"> Tell someone the plan and arrange a guide if needed</label></li></ul></div></div>
+<form id="plan-form" class="panel"><h3>Plan a hike</h3><label>Trail<select id="plan-trail" required><option value="">Choose a trail</option></select></label><label>Date<input type="date" id="plan-date" required></label><label>Notes<textarea id="plan-notes" rows="4" maxlength="1500" placeholder="Meeting point, transport or equipment"></textarea></label><div class="actions"><button class="button primary" type="submit">Save plan</button><button class="button secondary" type="button" id="share-plan">Share via WhatsApp</button><button class="text-button" type="button" id="clear-plan">Clear plan</button></div><p id="plan-status" role="status" class="result"></p><p class="fineprint">Personal planning only. This is not a booking or confirmation of access.</p></form></div></section>
+<section id="events" class="wrap section"><div class="heading"><div><p class="eyebrow">GO TOGETHER</p><h2>Upcoming hikes.</h2></div></div><div id="event-list" class="event-list"></div></section>
+<section id="about" class="band section"><div class="wrap about-grid"><img src="assets/guided-mountain-adventures.jpg" alt="Outdoor mountain adventure" loading="lazy" width="720" height="480"><div><p class="eyebrow">ABOUT KILELE</p><h2>Go further. Explore responsibly.</h2><p>Kilele Explorers brings Kenyan hiking destinations together in one place, so you can discover a new trail, compare your options and prepare for your next outing.</p><p>Respect local communities, leave no litter, and stay on authorised routes.</p><a href="#trails" class="button secondary">Browse the collection</a></div></div></section>
+<section id="contact" class="wrap section contact"><p class="eyebrow">GET IN TOUCH</p><h2>Connect with Kilele.</h2><p id="contact-copy">Official enquiry contact details have not yet been published.</p><div id="contact-actions" class="actions"></div><p class="fineprint">No payments or reservations are collected on this website.</p></section>
+</main>
+<footer><div class="wrap footer-inner"><div><strong>KILELE EXPLORERS</strong><p>Discover Kenya, one trail at a time.</p></div><div><a href="#trails">Trails</a><a href="#contact">Contact</a><button class="text-button" id="privacy-open" type="button">Privacy</button></div><small>© <span id="year"></span> Kilele Explorers</small></div></footer>
+<dialog id="trail-dialog" aria-labelledby="dialog-title"><div class="dialog-body"><button class="close" aria-label="Close trail details" type="button" data-close="trail-dialog">×</button><div id="dialog-content"></div></div></dialog>
+<dialog id="privacy-dialog" aria-labelledby="privacy-title"><div class="dialog-body"><button class="close" aria-label="Close privacy information" type="button" data-close="privacy-dialog">×</button><h2 id="privacy-title">Privacy</h2><p>No account is required. Saved trails, checklist and plans are stored locally in your browser. Kilele does not receive them through this website.</p><p>Opening external map or WhatsApp links takes you to third-party services under their own privacy terms. Hosting providers may record ordinary access logs.</p><button class="button secondary" type="button" id="clear-data">Clear my local Kilele data</button><p id="privacy-status" role="status"></p></div></dialog>
+</body></html>
